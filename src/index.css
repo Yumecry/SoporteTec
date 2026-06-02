@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  
+  body {
+    @apply bg-tech-bg text-slate-100 overflow-x-hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-tech-bg;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-800 rounded-full border border-tech-bg hover:bg-tech-cyan/50 transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+  /* Dynamic grid background */
+  .bg-cyber-grid {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+  }
+
+  /* Radial gradient mask for standard grids to fade them at edges */
+  .mask-radial {
+    mask-image: radial-gradient(circle, black 40%, transparent 95%);
+    -webkit-mask-image: radial-gradient(circle, black 40%, transparent 95%);
+  }
+
+  /* Glassmorphic panels */
+  .glass-panel {
+    @apply bg-slate-950/70 border border-slate-800/80 backdrop-blur-xl;
+  }
+
+  .glass-card {
+    @apply bg-slate-900/50 border border-slate-800/50 backdrop-blur-md hover:border-tech-cyan/40 hover:bg-slate-900/80 transition-all duration-300;
+  }
+
+  /* Neon Glow Utilities */
+  .glow-text-cyan {
+    text-shadow: 0 0 10px rgba(6, 182, 212, 0.5), 0 0 20px rgba(6, 182, 212, 0.2);
+  }
+
+  .glow-text-blue {
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.5), 0 0 20px rgba(59, 130, 246, 0.2);
+  }
+
+  /* Pulsing lights */
+  .neon-border-pulse {
+    animation: neonPulse 3s infinite alternate;
+  }
+}
+
+@keyframes neonPulse {
+  0% {
+    border-color: rgba(6, 182, 212, 0.2);
+    box-shadow: 0 0 5px rgba(6, 182, 212, 0.1);
+  }
+  100% {
+    border-color: rgba(6, 182, 212, 0.6);
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+  }
+}
